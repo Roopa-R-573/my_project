@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Shopping Page</h2>
+<div class="container">
+    <img height="150px" src="C:\Users\Admin\Desktop\new internship\young-woman-with-shopping-bags-beautiful-dress-hat.jpg" alt="pink dress">
+    <div class="brand">modren dress</div>
+    <div class="product-name">pink gown</div>
+    <div class="star">⭐⭐⭐⭐⭐</div>
+    <div class="price">899rs</div>
+    <div class="add-to-cart" onclick="addToCart(
+        'pink gown',
+        'modren dress',
+        899,
+        'C:\Users\Admin\Desktop\new internship\young-woman-with-shopping-bags-beautiful-dress-hat.jpg'
+    )">🛒</div>
+</div>
+
+<br>
+<a href="./cart.html">Go to Cart</a>
+
+<script>
+    function addToCart(name, brand, price, img) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push({ name, brand, price, img });
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert(`${name} added to cart`);
+    }
+</script>
+
+</body>
+</html>

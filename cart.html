@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <style>
+        img {
+            height: 150px;
+        }
+        .remove-btn {
+            padding: 10px 15px;
+            background-color: aqua;
+            cursor: pointer;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .cart-item {
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <h2>Your Cart</h2>  
+    <div id="cart-items"></div>
+   
+    <script>
+        function loadCart() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let cartDiv = document.getElementById("cart-items");
+
+            if (cart.length === 0) {
+                cartDiv.innerHTML = `<b>Your cart is empty</b>`;
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                const itemDiv = document.createElement("div");
+                itemDiv.className = "cart-item";
+                itemDiv.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div><strong>${item.name}</strong></div>
+                    <div>Brand: ${item.brand}</div>
+                    <div>Price: ₹${item.price}</div>
+                    <div class="remove-btn" onclick="removeItem(${index})">Remove</div>
+                `;
+                cartDiv.appendChild(itemDiv);
+            });
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            location.reload();
+        }
+
+        loadCart();
+    </script>
+</body>
+</html>

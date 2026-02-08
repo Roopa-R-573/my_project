@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <style>
+    input{
+        padding:8px;
+        width:300px ;
+        margin-bottom:35px ;
+    }
+    .product{
+        display:none ;
+        padding:5px ;
+        border:0.5px solid slategray ;
+        margin-top:1PX ;
+    }
+
+    a{
+        text-decoration:none ;
+        color: black;
+    }
+
+
+
+   </style>
+</head>
+<body>
+    <h1>Search Products</h1>
+    <input type="text" id="searchInput"placeholder="search product....">
+    <div id="productlist">
+        <div class="product"><a href="./shop.html"> long dress for women</div></div></a>
+        <div class="product">modren dress for women</div>
+        <div class="product">goun for women</div>
+        <div class="product">ethnical dress for women</div>
+        <div class="product">long dress for women</div>
+        <div class="product">blue dress for women</div>
+        <div class="product">red dress for women</div>
+        <div class="product">black dress for women</div>
+       
+    </div>
+    <script>
+        let input=document.getElementById("searchInput");
+        let products=document.querySelectorAll(".product");
+        input.addEventListener("keyup",()=>{
+            const filter=input.value.toLowerCase().trim();
+            products.forEach(function(product){
+                const text = product.textContent.toLowerCase();
+                if(filter !=="" && text.includes(filter))
+                {
+                    product.style.display="block";
+
+                }
+                else{
+                    product.style.display="none";
+                }
+            })
+        })
+        
+    </script>
+
+</body>
+</html>
